@@ -105,8 +105,7 @@ export const releaseMap = {
     recordDate: new Date("2020-10-30"),
     releaseDate: new Date("2022-07-01"),
     trackCount: 15,
-    thumbnailUrl:
-      "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/7b/7a/2e/7b7a2e55-c935-5bb7-bbfa-1f86e4c5a56a/198004066396.jpg/600x600bb.jpg",
+    thumbnailUrl: "/photos/releases/2020_fall_album.jpg",
     platforms: [
       releasePlatform(MusicPlatformType.SPOTIFY, "https://open.spotify.com/album/6OpFFLt30Ooz99JqVetosR"),
       releasePlatform(
@@ -125,8 +124,7 @@ export const releaseMap = {
     recordDate: new Date("2022-05-01"),
     releaseDate: new Date("2022-07-01"),
     trackCount: 14,
-    thumbnailUrl:
-      "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/e5/9e/56/e59e5680-2921-fc0e-3c03-a8f958e374fd/198003742307.jpg/600x600bb.jpg",
+    thumbnailUrl: "/photos/releases/2022_spring_album.jpg",
     platforms: [
       releasePlatform(MusicPlatformType.SPOTIFY, "https://open.spotify.com/album/6A15GiRQOmDFUCb8EeGq9Z"),
       releasePlatform(
@@ -144,8 +142,7 @@ export const releaseMap = {
     type: MusicReleaseType.SINGLE,
     recordDate: new Date("2022-05-01"),
     releaseDate: new Date("2022-07-01"),
-    thumbnailUrl:
-      "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/10/b2/38/10b238f3-0270-452a-3f00-094b3e23cdce/198004062725.jpg/600x600bb.jpg",
+    thumbnailUrl: "/photos/releases/2022_spring_single.jpg",
     platforms: [
       releasePlatform(MusicPlatformType.SPOTIFY, "https://open.spotify.com/album/6v1LJWR2ZkScv7oeirqiLE"),
       releasePlatform(
@@ -164,8 +161,7 @@ export const releaseMap = {
     recordDate: new Date("2023-11-04"),
     releaseDate: new Date("2024-10-01"),
     trackCount: 15,
-    thumbnailUrl:
-      "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c4/5e/3f/c45e3f94-e570-a693-a4f5-e161b345d6c0/198999108262.jpg/600x600bb.jpg",
+    thumbnailUrl: "/photos/releases/2023_fall_album.jpg",
     platforms: [
       releasePlatform(MusicPlatformType.SPOTIFY, "https://open.spotify.com/album/61L5M1aw8GzeRfeOFo2bHa"),
       releasePlatform(
@@ -183,8 +179,7 @@ export const releaseMap = {
     type: MusicReleaseType.SINGLE,
     recordDate: new Date("2023-11-04"),
     releaseDate: new Date("2024-07-01"),
-    thumbnailUrl:
-      "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/a4/e2/57a4e2d0-5c16-d0a6-f6bc-13496d55faf0/198595242322.jpg/600x600bb.jpg",
+    thumbnailUrl: "/photos/releases/2023_fall_single.jpg",
     platforms: [
       releasePlatform(MusicPlatformType.SPOTIFY, "https://open.spotify.com/album/1NWiUpxVgD1w8afiBByu7T"),
       releasePlatform(
@@ -203,8 +198,7 @@ export const releaseMap = {
     recordDate: new Date("2025-05-24"),
     releaseDate: new Date("2025-07-01"),
     trackCount: 9,
-    thumbnailUrl:
-      "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f0/6e/24/f06e2423-daec-16cc-127e-d297a80a1b6a/885000513084.png/600x600bb.jpg",
+    thumbnailUrl: "/photos/releases/2025_spring_album.jpg",
     platforms: [
       releasePlatform(MusicPlatformType.SPOTIFY, "https://open.spotify.com/album/1kSfInX6yBFje9DRHIdm9G"),
       releasePlatform(
@@ -222,7 +216,7 @@ export const releaseMap = {
     type: MusicReleaseType.VIDEO,
     recordDate: new Date("2025-05-31"),
     releaseDate: new Date("2025-07-15"),
-    thumbnailUrl: "https://img.youtube.com/vi/zLRb9iOCqlw/mqdefault.jpg",
+    thumbnailUrl: "/photos/releases/2025_spring_video.jpg",
     platforms: [releasePlatform(MusicPlatformType.YOUTUBE, "https://www.youtube.com/watch?v=zLRb9iOCqlw")],
   },
   "2026_spring_album": {
