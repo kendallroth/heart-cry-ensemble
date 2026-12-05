@@ -61,5 +61,7 @@ Pushing to `staging`/`production` automatically deploys web (via [`GitHub Action
 
 - Build website with `npm run generate`
   - Set `TZ=America/Toronto` environment variable for `npm run generate` command to use most common visitor timezone for pregenerated/static time-based content
+  - Set `COMMIT_REF` environment variable to the deployed commit SHA to include it in debug info
+  - ie. `COMMIT_REF=$(git rev-parse HEAD) npm run generate`
 - Publish website with `netlify` CLI
   - ie. `netlify deploy --dir=web/.output --prod --no-build`
