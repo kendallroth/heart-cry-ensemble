@@ -10,32 +10,54 @@
 #### GitHub
 
 - Add environment-specific secrets
-  - `NETLIFY_BUILD_HOOK_URL`: Netlify build hook URL
+  - `NETLIFY_BUILD_HOOK_URL`: Netlify build hook URL (specific to target branch)
 
 #### Netlify
 
-- Setup custom domain and SSL (may require DNS modifications)
-- Configure build settings
-  - Generate build URL for CI
-- Configure branch-based deploy settings
-  - However, these should be largely "ignored" in favour of CI-triggered builds
+A single Netlify project (`heartcryensemble-web`) serves both environments:
 
-### Deployments
+| Environment | Branch       | Deploy context | Domain                        |
+| ----------- | ------------ | -------------- | ----------------------------- |
+| Production  | `production` | Production     | `heartcryensemble.ca`         |
+| Staging     | `staging`    | Branch deploy  | `staging.heartcryensemble.ca` |
 
-> [!Tip]
-> Regardless of auto/manual deployment, consider backing up Pocketbase instance prior to releases with migrations! Backups should be uploaded to GCP backup bucket.
+- Configure branches and deploy contexts
+  - Production branch: `production`
+  - Branch deploys: individual branches only (`staging`)
+  - Deploy previews: disabled
+- Create a build hook per branch (`production`, `staging`) for CI
+  - Each hook URL goes in the matching GitHub environment's `NETLIFY_BUILD_HOOK_URL` secret
+- Scope any environment-specific variables per deploy context (Production vs. `staging` branch)
+- Set `heartcryensemble.ca` (apex) as the primary domain (`www` is redirected automatically)
 
-#### Deployment Pipeline
+#### DNS (DigitalOcean)
 
-Pushing to `staging`/`production` automatically deploys web (via [`GitHub Action`](.github/workflows/deployment.yaml)). _This workflow can also be manually triggered._
+DNS is _not_ managed by Netlify, so Netlify's "Branch subdomains" feature (requires Netlify DNS) is unavailable. Staging instead uses Netlify's [external DNS workaround](https://answers.netlify.com/t/support-guide-how-to-use-netlify-s-branch-deploy-feature-without-netlify-dns/), where `<branch>.<primary domain>` is routed to that branch's deploy.
+
+| Record    | Type  | Value                                       |
+| --------- | ----- | ------------------------------------------- |
+| `@`       | A     | `75.2.60.5` (Netlify load balancer)         |
+| `www`     | CNAME | `heartcryensemble-web.netlify.app`          |
+| `staging` | CNAME | `staging--heartcryensemble-web.netlify.app` |
+
+- Staging SSL is _not_ provisioned automatically; Netlify support must manually add `staging.heartcryensemble.ca` to the site certificate (one-time request)
+
+> [!Note]
+> Netlify subdomains are redirected to custom domains in [`web/public/_redirects`](web/public/_redirects). Rules are host-matched, so the same file is safe in both branches.
+
+### Deployment Pipeline
+
+Pushing to `staging`/`production` automatically deploys web (via [`GitHub Action`](.github/workflows/deployment.yaml)).
 
 - Triggers Netlify build and deployment
   - Uses configured build hook URL
-  - _Disabled Netlify auto-builds (via `netlify.toml`) since they occasionally skip branch-based auto-deployments!_
 
-#### Manual Updates
+> [!Note]
+> Disabled Netlify auto-builds (via `netlify.toml`) since they occasionally skip branch-based auto-deployments!
 
-##### Web
+### Manual Updates
+
+#### Web
 
 - Build website with `npm run generate`
   - Set `TZ=America/Toronto` environment variable for `npm run generate` command to use most common visitor timezone for pregenerated/static time-based content
