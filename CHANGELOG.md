@@ -18,6 +18,7 @@ This changelog tracks aggregated changes and releases, and is intended to summar
 > May include features under development and staging releases!
 
 - ✨ Overhaul website design
+- ✨ Add releases (albums/videos) page
 - 🚧️ Switch from Gridsome to Nuxt
 - 🗑️ Remove Sanity CMS (temporarily storing in local files)
 
