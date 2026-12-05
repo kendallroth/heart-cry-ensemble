@@ -63,6 +63,15 @@ export default defineNuxtConfig({
     // Client-side runtime configuration
     public: {
       email: "info@heartcryensemble.ca",
+      // Build metadata (for debugging deployed builds)
+      // NOTE: Netlify sets these automatically, but manual builds must provide some values (see 'DEPLOYMENT.md').
+      build: {
+        builtAt: new Date().toISOString(),
+        commit: process.env.COMMIT_REF?.slice(0, 8) || "unknown",
+        // Branch maps directly to environment (making Netlify 'CONTEXT' redundant without deploy previews)
+        branch: process.env.BRANCH || "local",
+        deployId: process.env.DEPLOY_ID || "",
+      },
     },
   },
   typescript: {

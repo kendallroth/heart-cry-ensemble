@@ -1,10 +1,12 @@
 # Netlify redirects (https://docs.netlify.com/routing/redirects/)
 #
 # NOTE: No app redirects are needed, as the site is fully prerendered ('nuxt generate'):
-#   - HTTPS is enforced by Netlify
-#   - Missing paths are served the generated '404.html' (with 404 status)
+# - HTTPS is enforced by Netlify
+# - Missing paths are served the generated '404.html' (with 404 status)
 
-### Domain Redirects #####
+### Domain Redirects
 
-# Redirect from Netlify subdomain to custom domain (staging)
-https://heartcry-web-staging.netlify.app/*  https://staging.heartcryensemble.ca/:splat  301!
+# Redirect Netlify subdomains to custom domains
+https://heartcryensemble-web.netlify.app/*           https://heartcryensemble.ca/:splat          301!
+# NOTE: Need to wait to enable this until staging subdomain is served over HTTPS!
+# https://staging--heartcryensemble-web.netlify.app/*  https://staging.heartcryensemble.ca/:splat  301!

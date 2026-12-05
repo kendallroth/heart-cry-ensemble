@@ -39,4 +39,12 @@ whenever(breakpointKeys!, () => {
   showBreakpointIndicators.value = !showBreakpointIndicators.value;
 });
 const breakpointIcon = computed(() => (mobile.value ? IconDeviceMobile : IconDeviceDesktop));
+
+const buildConfig = useRuntimeConfig().public.build;
+
+const debugKeys = shortKeys["Ctrl+Shift+Alt+KeyD"];
+whenever(debugKeys!, () => {
+  // eslint-disable-next-line no-console -- Intentional debug output (hidden shortcut)
+  console.table({...buildConfig, dev: import.meta.dev});
+});
 </script>
