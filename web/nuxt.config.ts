@@ -104,9 +104,14 @@ export default defineNuxtConfig({
     },
   },
   fonts: {
+    // NOTE: Unlisted families can resolve to font files in '/public' (local provider), which are not cached.
+    //         This causes the font to reload on refresh and briefly flash its fallback font. Listing the
+    //         font family with a provider bundles it into hashed (long-term cached) build assets.
     families: [
       // Variable weight font (only supports 400 - 700)
       {name: "Instrument Sans", weights: ["400 700"], provider: "google"},
+      // Serif font version only supports regular weight (400)
+      {name: "Instrument Serif", weights: [400], provider: "google"},
     ],
   },
 });
